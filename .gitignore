@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+.env
+.env.*
+
+# Private docs
+PROJECT_PLAN.md
+
+# Outputs and artifacts
+outputs/
+runs/
+results/
+artifacts/
+models/checkpoints/
+
+# Data (raw, labels, intermediates, splits)
+data/
+
+# Media files
+*.avi
+*.mp4
+*.mov
+*.mkv
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.pt
+
+# Notebook
+.ipynb_checkpoints/
+*.ipynb
+
+# OS/editor
+.DS_Store
+.vscode/settings.json
+.idea/

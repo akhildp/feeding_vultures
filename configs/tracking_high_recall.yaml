@@ -1,0 +1,40 @@
+project:
+  name: feeding-vultures
+
+paths:
+  input_video: Feeding.avi
+  output_csv: outputs/reports/tracks_per_frame_high_recall.csv
+  dwell_csv: outputs/reports/dwell_time_by_track_high_recall.csv
+  summary_json: outputs/reports/tracking_summary_high_recall.json
+  preview_video: outputs/visualizations/tracking_preview_high_recall.mp4
+  bird_tags_csv: data/labels/identity/track_tags.csv
+
+model:
+  weights: yolov8m.pt
+  classes: [14]
+  conf: 0.05
+  iou: 0.45
+  imgsz: 1536
+  device: cpu
+  tracker: configs/bytetrack_high_recall.yaml
+
+filters:
+  min_box_area_px: 80
+  max_box_area_px: 450000
+  min_aspect_ratio: 0.12
+  max_aspect_ratio: 7.00
+  exclusion_zones: []
+  track_static_filter:
+    enabled: false
+    min_frames: 20
+    max_center_std_px: 2.5
+    max_area_cv: 0.08
+    max_mean_conf: 0.40
+
+run:
+  persist_tracks: true
+  max_frames: 0
+  save_preview: true
+  min_track_frames: 2
+  show_timers: true
+  show_live_count: true

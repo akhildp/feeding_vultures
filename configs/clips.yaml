@@ -1,0 +1,15 @@
+project:
+  name: feeding-vultures
+
+paths:
+  input_video: Feeding.avi
+  output_dir: data/interim/clips
+  manifest_csv: data/interim/clips/clips_manifest.csv
+
+run:
+  clip_seconds: 8
+  overlap_seconds: 0
+  max_clips: 0      # 0 means all clips
+  start_seconds: 0
+  output_codec: mp4v
+  output_ext: mp4

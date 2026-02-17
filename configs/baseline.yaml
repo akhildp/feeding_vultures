@@ -1,0 +1,17 @@
+project:
+  name: feeding-vultures
+
+paths:
+  input_video: Feeding.avi
+  output_dir: outputs
+
+run:
+  frame_stride: 5
+  max_frames: 0  # 0 means process full video
+  write_preview_video: true
+  preview_max_frames: 600
+
+preview:
+  fps_fallback: 20
+  font_scale: 0.7
+  line_thickness: 2

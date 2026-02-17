@@ -1,0 +1,16 @@
+project:
+  name: feeding-vultures
+
+paths:
+  input_video: Feeding.avi
+  images_dir: data/interim/yolo/images/train
+  labels_dir: data/labels/detection/train
+  manifest_path: data/interim/yolo/manifests/train_frames.csv
+
+run:
+  frame_stride: 10
+  start_frame: 0
+  max_frames: 0    # 0 means no cap
+  image_format: jpg
+  jpeg_quality: 95
+  overwrite: false

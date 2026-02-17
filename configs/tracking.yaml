@@ -1,0 +1,40 @@
+project:
+  name: feeding-vultures
+
+paths:
+  input_video: Feeding.avi
+  output_csv: outputs/reports/tracks_per_frame.csv
+  dwell_csv: outputs/reports/dwell_time_by_track.csv
+  summary_json: outputs/reports/tracking_summary.json
+  preview_video: outputs/visualizations/tracking_preview.mp4
+  bird_tags_csv: data/labels/identity/track_tags.csv
+
+model:
+  weights: yolov8s.pt
+  classes: [14]   # COCO bird class
+  conf: 0.10
+  iou: 0.50
+  imgsz: 1280
+  device: cpu
+  tracker: bytetrack.yaml
+
+filters:
+  min_box_area_px: 300
+  max_box_area_px: 350000
+  min_aspect_ratio: 0.20
+  max_aspect_ratio: 5.00
+  exclusion_zones: []  # Add carcass/static distractor boxes as [x1, y1, x2, y2]
+  track_static_filter:
+    enabled: false
+    min_frames: 20
+    max_center_std_px: 2.5
+    max_area_cv: 0.08
+    max_mean_conf: 0.40
+
+run:
+  persist_tracks: true
+  max_frames: 0   # 0 means full video
+  save_preview: true
+  min_track_frames: 3
+  show_timers: true
+  show_live_count: true
